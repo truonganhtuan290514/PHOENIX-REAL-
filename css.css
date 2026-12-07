@@ -1,87 +1,347 @@
-/* Reset cơ bản để các trình duyệt hiển thị đồng đều */
-body {
-    display: flex;
-    justify-content: center; /* Căn giữa thanh menu theo chiều ngang */
-    padding: 20px;           /* Tạo khoảng cách an toàn với các cạnh màn hình */
-    background-color: #f4f1e8; /* Nền sáng ấm hợp với logo vàng */
-}
-
+/* ============================= */
+/* THIẾT LẬP CHUNG CHO TRANG */
+/* ============================= */
 * {
-    box-sizing: border-box; /* Tính cả padding và viền vào kích thước phần tử */
-    margin: 0;              /* Bỏ khoảng cách mặc định bên ngoài */
-    padding: 0;             /* Bỏ khoảng cách mặc định bên trong */
+    box-sizing: border-box; /* Tính toán kích thước gồm cả padding và border */
+    margin: 0;             /* Xóa khoảng cách lề ngoài */
+    padding: 0;            /* Xóa khoảng cách đệm bên trong */
 }
 
-.container_dad {
-    position: relative; /* Làm mốc để đặt nhóm nút chính giữa thanh */
-    display: flex; /* Đặt logo và menu nằm cùng một hàng */
-    align-items: center; /* Căn logo và menu giữa theo chiều dọc */
-    justify-content: space-between; /* Đẩy logo và menu về hai phía */
-    gap: 30px; /* Khoảng cách tối thiểu giữa logo và menu */
-    padding: 18px 30px; /* Khoảng trống bên trong thanh menu */
-    background: linear-gradient(115deg, #fff9e9, #ffefc3); /* Nền kem vàng dịu */
-    border: 1px solid #e5bd55; /* Viền vàng theo logo */
-    box-shadow: 0 10px 28px rgba(113, 83, 20, 0.12), 0 0 14px rgba(240, 196, 77, 0.25); /* Bóng sáng nhẹ */
-    border-radius: 18px; /* Bo tròn góc thanh menu */
-    width: min(1500px, calc(100vw - 40px)); /* Thanh dài, nhưng vừa với màn hình */
-    height: 150px; /* Chiều cao thanh menu */
+body {
+    background: #FFF8E6;   /* Đặt màu nền trang là màu kem */
+    color: #2A3447;        /* Đặt màu chữ mặc định */
 }
 
-/* Chọn ảnh logo nằm bên trong phần tử có class logo */
+/* ============================= */
+/* THANH ĐIỀU HƯỚNG */
+/* ============================= */
+.navbar {
+    display: flex;             /* Bật sắp xếp linh hoạt */
+    align-items: center;       /* Căn giữa theo chiều dọc */
+    justify-content: space-between; /* Đẩy các phần tử sang hai bên mép */
+    min-height: 120px;         /* Chiều cao tối thiểu của thanh */
+    padding: 18px 4%;          /* Khoảng đệm bên trong */
+    background: linear-gradient(135deg, #F5D77A, #F0D083); /* Nền chuyển màu gradient */
+    box-shadow: 0 5px 25px rgba(89, 69, 28, 0.12); /* Đổ bóng bên dưới */
+    position: sticky;          /* Giữ thanh dính ở trên khi cuộn */
+    top: 0;                    /* Vị trí dính sát đỉnh màn hình */
+}
+
+/* ============================= */
+/* LOGO VÀ TÊN */
+/* ============================= */
 .logo {
-    width: 100px; /* Chiều rộng khung logo */
-    height: 100px; /* Chiều cao khung logo */
-    flex-shrink: 0; /* Không cho khung logo bị co nhỏ */
-    overflow: hidden; /* Cắt phần ảnh nằm ngoài khung */
-    background: transparent; /* Để ảnh logo tự hiển thị vòng viền của nó */
-    border-radius: 50%; /* Biến khung vuông thành hình tròn */
-    box-shadow: 0 5px 14px rgba(47, 36, 12, 0.2); /* Bóng mềm giúp logo nổi nhẹ */
+    display: flex;         /* Sắp xếp logo và tên nằm ngang */
+    align-items: center;   /* Căn giữa theo chiều dọc */
+    gap: 12px;             /* Khoảng cách giữa hình và chữ */
 }
 
 .logo img {
-    display: block; /* Bỏ khoảng trống thừa dưới ảnh */
-    width: 100%; /* Cho ảnh rộng bằng khung */
-    height: 100%; /* Cho ảnh cao bằng khung */
-    border-radius: 50%; /* Cắt ảnh thành hình tròn */
-    clip-path: circle(50%); /* Ép cắt ảnh theo hình tròn */
-    object-fit: cover; /* Phủ kín khung mà không làm méo ảnh */
-    object-position: center; /* Giữ tâm logo ở giữa khung */
+    width: 120px;          /* Chiều rộng ảnh logo */
+    height: 120px;         /* Chiều cao ảnh logo */
+    border: 3px solid #FFF8E6; /* Viền màu kem */
+    border-radius: 50%;    /* Bo tròn ảnh */
+    box-shadow: 0 4px 12px rgba(89, 69, 28, 0.2); /* Đổ bóng cho ảnh */
 }
-    
+
+ .brand-name {
+    color: #245743;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* ============================= */
+/* MENU VÀ NÚT */
+/* ============================= */
 .menu {
-    display: flex; /* Xếp các nút trên cùng một hàng */
-    position: absolute; /* Tách nhóm nút khỏi vị trí của logo */
-    top: 50%; /* Đặt nhóm nút giữa theo chiều dọc */
-    left: 50%; /* Đặt điểm giữa nhóm nút vào giữa thanh */
-    justify-content: center; /* Căn các nút vào giữa vùng menu */
-    gap: 14px; /* Khoảng cách giữa các nút */
-    transform: translate(-50%, -50%); /* Căn chính xác tâm nhóm nút */
+    display: flex;         /* Sắp xếp các nút menu nằm ngang */
+    flex: 1;               /* Chiếm không gian ở giữa */
+    justify-content: center; /* Căn giữa các nút */
+    align-items: center;   /* Căn giữa theo chiều dọc */
+    gap: 14px;             /* Khoảng cách giữa các nút */
 }
 
-/* Chọn các thẻ button nằm bên trong phần menu */
 .menu button {
-    background-color: transparent; /* Trong suốt để hòa vào nền thanh */
-    color: #35695f; /* Chữ xanh ngọc tạo điểm nhấn tươi vui */
-    padding: 12px 16px; /* Khoảng trống quanh chữ: trên/dưới rồi trái/phải */
-    font-size: 22px; /* Kích thước chữ */
-    font-weight: bold; /* In đậm chữ */
-    cursor: pointer; /* Hiện hình bàn tay khi rê chuột */
-    transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.22s; /* Hiệu ứng mượt */
-    height: 70px; /* Chiều cao nút */
-    width: 165px; /* Chiều rộng nút */
-    border: none; /* Không có viền khi chưa rê chuột */
-    border-radius: 10px; /* Bo tròn góc nút */
+    min-width: 220px;      /* Chiều rộng tối thiểu */
+    min-height: 82px;      /* Chiều cao tối thiểu */
+    padding: 18px 34px;    /* Khoảng đệm trong nút */
+    border: 2px solid transparent; /* Viền trong suốt */
+    border-radius: 38px;   /* Bo tròn góc nút */
+    background: transparent; /* Nền trong suốt */
+    color: #2A3447;        /* Màu chữ */
+    font-size: 26px;       /* Cỡ chữ */
+    font-weight: 600;      /* Độ đậm chữ */
+    cursor: pointer;       /* Đổi con trỏ thành bàn tay */
+    transition: all 0.3s ease; /* Hiệu ứng chuyển động mượt */
 }
 
-/* Hiệu ứng khi rê chuột hoặc dùng bàn phím */
-.menu button:hover,
-.menu button:focus-visible {
-    background: linear-gradient(135deg, #ffe77a, #ffb86b); /* Vàng cam sáng khi rê chuột */
-    color: #604316; /* Chữ nâu đậm dễ đọc */
-    box-shadow: 0 8px 18px rgba(184, 127, 24, 0.25); /* Bóng ấm tạo cảm giác nổi */
-    transform: translateY(-4px) scale(1.03); /* Nâng nhẹ và phóng to nút */
+.menu button:hover {
+    background: #EBCB68;   /* Đổi màu nền khi rê chuột */
+    color: #173F33;        /* Đổi màu chữ khi rê chuột */
+    box-shadow: 0 6px 15px rgba(89, 69, 28, 0.12); /* Đổ bóng khi rê chuột */
+    transform: translateY(-3px); /* Nhấc nút lên nhẹ */
 }
 
-.menu button:active {
-    transform: translateY(-1px) scale(0.98); /* Thu nhẹ nút khi đang được bấm */
+/* ============================= */
+/* THÔNG TIN NGƯỜI DÙNG */
+/* ============================= */
+.user-profile {
+    display: flex;         /* Sắp xếp avatar và tên nằm ngang */
+    align-items: center;   /* Căn giữa dọc */
+    gap: 12px;             /* Khoảng cách giữa avatar và tên */
+}
+
+.avatar-img {
+    width: 85px;           /* Chiều rộng avatar */
+    height: 85px;          /* Chiều cao avatar */
+    border: 3px solid #D6A83D; /* Viền vàng */
+    border-radius: 50%;    /* Bo tròn avatar */
+    object-fit: cover;     /* Cắt ảnh vừa khung */
+}
+
+.user-name {
+    color: #2A3447;        /* Màu chữ tên người dùng */
+    font-size: 30px;       /* Cỡ chữ */
+    font-weight: bold;     /* Làm đậm chữ */
+}
+
+/* ============================= */
+/* PHẦN NỘI DUNG CHÍNH */
+/* ============================= */
+.hero-section {
+    display: grid;         /* Sử dụng dạng lưới */
+    grid-template-columns: 1fr 1fr; /* Chia 2 cột bằng nhau */
+    align-items: center;   /* Căn giữa dọc */
+    gap: 56px;             /* Khoảng cách giữa 2 cột */
+    max-width: 1500px;     /* Giới hạn chiều rộng tối đa */
+    margin: 0 auto;        /* Canh giữa trang */
+    padding: 64px 5%;      /* Khoảng đệm xung quanh */
+}
+
+.hero-content {
+    display: flex;         /* Sắp xếp linh hoạt dọc */
+    flex-direction: column; /* Xếp từ trên xuống */
+    justify-content: center; /* Căn giữa dọc */
+    align-items: flex-start; /* Canh lề trái */
+    padding: 48px 0;       /* Khoảng đệm trên dưới */
+    text-align: left;      /* Canh lề chữ trái */
+}
+
+.hero-content h1 {
+    width: 100%;           /* Chiếm toàn bộ chiều rộng */
+    margin-bottom: 20px;   /* Khoảng cách dưới tiêu đề */
+    color: #2A3447;        /* Màu chữ tiêu đề */
+    font-size: clamp(42px, 4vw, 62px); /* Cỡ chữ lớn, co giãn theo màn hình */
+}
+
+.hero-content p {
+    width: 100%;           /* Chiếm toàn bộ chiều rộng */
+    margin: 0 0 35px;      /* Khoảng cách dưới đoạn văn */
+    color: #2A3447;        /* Màu chữ */
+    font-size: clamp(22px, 2vw, 30px); /* Cỡ chữ lớn, co giãn theo màn hình */
+}
+
+/* ============================= */
+/* NÚT KHÁM PHÁ */
+/* ============================= */
+.cta-btn {
+    padding: 22px 48px;    /* Khoảng đệm trong nút */
+    border: 3px solid #D4AF37; /* Viền vàng kim */
+    border-radius: 50px;   /* Bo tròn góc nút */
+    background: #0F141E;   /* Nền tối */
+    color: #FFF8E6;        /* Màu chữ sáng */
+    font-size: 21px;       /* Cỡ chữ */
+    cursor: pointer;       /* Đổi con trỏ thành bàn tay */
+    transition: all 0.3s ease; /* Hiệu ứng mượt */
+}   
+
+.cta-btn:hover {
+    background: #D4AF37;   /* Đổi nền vàng khi rê chuột */
+    border-color: #245743; /* Đổi viền khi rê chuột */
+    color: #173F33;        /* Đổi màu chữ khi rê chuột */
+}
+
+/* Khối ảnh bên phải */
+.AnhPhoenix {
+    display: flex;         /* Sắp xếp linh hoạt */
+    align-items: center;   /* Căn giữa dọc */
+    justify-content: center; /* Căn giữa ngang */
+}
+
+.phoenixavartar {
+    width: 100%;           /* Chiếm toàn bộ chiều rộng */
+    max-width: 620px;      /* Giới hạn chiều rộng tối đa */
+    height: 520px;         /* Chiều cao hình minh họa */
+    border: 4px solid #D6A83D; /* Viền vàng */
+    border-radius: 28px;   /* Bo tròn góc */
+    object-fit: cover;     /* Ảnh phủ đầy khung */
+    box-shadow: 0 16px 36px rgba(89, 69, 28, 0.18); /* Bóng mềm */
+}
+
+/* Danh sách khóa học nổi bật */
+.course-section {
+    max-width: 1320px;     /* Giới hạn chiều rộng tối đa */
+    margin: 28px auto 70px; /* Canh giữa và tạo lề dưới */
+    padding: 0 28px;       /* Khoảng đệm hai bên */
+}
+
+.course-section h2 {
+    margin: 0 0 26px;      /* Khoảng cách dưới tiêu đề */
+    color: #2d2412;        /* Màu chữ tiêu đề */
+    font-size: clamp(32px, 3vw, 44px); /* Cỡ chữ tiêu đề */
+    text-align: left;
+}
+
+.course-list { /* Ba thẻ khóa học */
+    display: grid;         /* Sắp xếp dạng lưới */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Chia 3 cột đều nhau */
+    gap: 24px;             /* Khoảng cách giữa các thẻ */
+}
+.course-card { /* Khung từng khóa học */
+    min-height: 300px; /* Thẻ lớn, thoáng hơn */
+    padding: 30px 24px 26px; /* Khoảng đệm rộng rãi */
+    border: 1px solid #f0e2bc; /* Viền vàng nhạt */
+    border-radius: 24px;   /* Bo tròn góc thẻ */
+    background: linear-gradient(145deg, #ffffff, #fff9e9); /* Nền kem sáng */
+    text-align: center;    /* Canh giữa nội dung */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 22px rgba(89, 69, 28, 0.10); /* Bóng mềm */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 30px rgba(89, 69, 28, 0.17);
+}
+
+.course-icon { /* Vòng tròn biểu tượng */
+    display: grid;         /* Dùng lưới để căn giữa */
+    width: 88px;           /* Chiều rộng vòng tròn */
+    height: 88px;          /* Chiều cao vòng tròn */
+    margin: 0 auto 18px;   /* Canh giữa và tạo lề dưới */
+    place-items: center;   /* Căn giữa tuyệt đối */
+    border-radius: 50%;    /* Bo tròn thành hình tròn */
+    background: #fff1bd;   /* Nền vàng nhạt */
+    color: #1b2b50;        /* Màu biểu tượng */
+    font-size: 48px;       /* Cỡ biểu tượng */
+    overflow: hidden;
+}
+
+.course-icon img { /* Ảnh Toán trong vòng tròn */
+    width: 100%;           /* Rộng bằng vòng tròn */
+    height: 100%;          /* Cao bằng vòng tròn */
+    border-radius: 50%;    /* Bo tròn ảnh */
+    object-fit: cover;
+}
+
+.course-card h3 {           /* Tên khóa học */    
+    color: #2d2412;        /* Màu chữ tên */
+    font-size: 26px;       /* Cỡ chữ tên khóa học */
+}
+
+.course-card p { /* Mô tả khóa học */
+    margin: 10px 0 20px;   /* Khoảng cách quanh mô tả */
+    color: #596477;        /* Màu chữ mô tả */
+    font-size: 17px;       /* Cỡ chữ mô tả */
+}
+
+.course-card a { /* Nút đăng ký ngay */
+    display: inline-block;
+    margin-top: auto;
+    padding: 12px 22px;    /* Khoảng đệm trong nút */
+    border-radius: 24px;   /* Bo tròn nút */
+    background: #1b2b50;   /* Nền navy */
+    color: #fff;           /* Chữ trắng */
+    font-size: 16px;       /* Cỡ chữ nút */
+    font-weight: bold;
+    text-decoration: none; /* Bỏ gạch chân liên kết */
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.course-card a:hover {
+    background: #d3a82e;
+    color: #1b2b50;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 1000px) {
+    .hero-section {
+        gap: 32px;
+        padding: 48px 4%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(36px, 5vw, 50px);
+    }
+
+    .hero-content p {
+        font-size: 22px;
+    }
+
+    .phoenixavartar {
+        height: 420px;
+    }
+
+    .course-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .course-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 9px);
+        justify-self: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 36px 22px;
+    }
+
+    .hero-content {
+        padding: 12px 0;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(34px, 9vw, 46px);
+    }
+
+    .hero-content p {
+        margin-bottom: 24px;
+        font-size: 20px;
+    }
+
+    .cta-btn {
+        padding: 17px 30px;
+        font-size: 18px;
+    }
+
+    .phoenixavartar {
+        height: min(85vw, 380px);
+    }
+
+    .course-section {
+        margin: 18px auto 40px;
+        padding: 0 18px;
+    }
+
+    .course-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .course-card {
+        min-height: 260px;
+        padding: 26px 20px;
+    }
+
+    .course-card:last-child {
+        grid-column: auto;
+        width: 100%;
+    }
 }

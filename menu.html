@@ -1,33 +1,92 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu</title>
+    <title>Trung tâm Giáo dục Phoenix</title>
     <link rel="stylesheet" href="css.css">
 </head>
 <body>
-    <div class="container_dad">
+    <!-- Thanh điều hướng chính -->
+    <header class="navbar">
         <div class="logo">
-            <img src="images.jpg" alt="Logo">
+            <img src="images.jpg" alt="Phoenix logo">
         </div>
-        <div class="menu">
-            <a >
+
+        <nav class="menu">
+            <a>
                 <button>Home</button>
             </a>
-            
-            <a>
+            <a href="http://127.0.0.1:5500/Web/Trung%20t%C3%A2m%20Gi%C3%A1o%20d%E1%BB%A5c%20Phoenix/About.html">
                 <button>About</button>
             </a>
-            <a>
-                <button>Human resources</button>
-            </a>
+            <a href="http://127.0.0.1:5500/Web/Trung%20t%C3%A2m%20Gi%C3%A1o%20d%E1%BB%A5c%20Phoenix/Th%C3%A0nh%20vi%C3%AAn.html">
+                <button>Staff</button>
+            </a> 
             <a>
                 <button>Course</button>
             </a>  
             <a>
                 <button>Support</button>
-            </a>        
-    </div>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Phần nội dung trang chủ -->
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1>Chào mừng đến với Trung tâm Giáo Dục Phoenix</h1>
+            <p>Dạy thật - Học thật - Để tạo ra giá trị thật</p>
+            <button class="cta-btn" type="button">Khám phá ngay</button>
+        </div>
+
+        <div class="AnhPhoenix">
+            <img id="heroImage" class="phoenixavartar" src="English.jpg" alt="Hình minh họa trung tâm">
+        </div>
+    </main>
+    <!-- Danh sách khóa học nổi bật -->
+    <section class="course-section"> <!-- Khối chứa danh sách khóa học -->
+        <h2>Khóa học nổi bật :</h2> <!-- Tiêu đề khóa học -->
+
+        <div class="course-list"> <!-- Ba thẻ khóa học nằm cùng hàng -->
+            <article class="course-card"> <!-- Thẻ khóa học Tin học -->
+                <div class="course-icon">&#128187;</div> <!-- Biểu tượng máy tính -->
+                <h3>Tin học</h3>
+                <p>Lập trình ; Công nghệ</p>
+                <a href="#">Đăng ký ngay <span>→</span></a>
+            </article>
+
+            <article class="course-card"> <!-- Thẻ khóa học Toán học -->
+                <div class="course-icon"><img src="Toán.avif" alt="Biểu tượng Toán học"></div>
+                <h3>Toán học</h3>
+                <p>Tư duy & Giải quyết vấn đề</p>
+                <a href="#">Đăng ký ngay <span>→</span></a>
+            </article>
+
+            <article class="course-card"> <!-- Thẻ khóa học Tiếng Anh -->
+                <div class="course-icon">&#127760;</div> <!-- Biểu tượng quả cầu -->
+                <h3>Tiếng Anh</h3>
+                <p>Tự tin hội nhập quốc tế</p>
+                <a href="#">Đăng ký ngay <span>→</span></a>
+            </article>
+        </div>
+    </section>
+
+    <script>
+        const images = ["English.jpg", "tinhoc.jpeg","Toán.avif","Van.jpg"];
+        const heroImage = document.getElementById("heroImage");
+let imageIndex = 0;
+
+        setInterval(function () {
+            heroImage.classList.add("changing");
+
+            setTimeout(function () {
+                imageIndex = (imageIndex + 1) % images.length;
+                heroImage.src = images[imageIndex];
+                heroImage.classList.remove("changing");
+            }, 400);
+        }, 3000);
+    </script>
 </body>
 </html>
